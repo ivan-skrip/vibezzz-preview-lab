@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<meta name="referrer" content="no-referrer">
+<title>Vibezzz · Проверка приглашения</title>
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Vibezzz">
+<meta property="og:title" content="Насколько хорошо мы знаем друг друга? 💞">
+<meta property="og:description" content="Я уже ответила — жду тебя. Посмотрим, кто кого знает лучше">
+<meta property="og:image" content="https://ivan-skrip.github.io/vibezzz-preview-lab/cover.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Девушка лежит в кровати и с улыбкой показывает карточку с сердечками">
+<meta name="twitter:card" content="summary_large_image">
+<style>
+body{margin:0;background:#f5f2ff;color:#251641;font:17px/1.5 system-ui;display:grid;min-height:100svh;place-items:center}
+main{background:white;width:min(92%,440px);border-radius:25px;overflow:hidden;box-shadow:0 12px 50px #30206112}
+img{width:100%;display:block}section{padding:24px}small{color:#6740aa;font-weight:700}
+h1{font-size:26px;line-height:1.2;margin:12px 0}p{margin:0;overflow-wrap:anywhere}
+</style>
+<main>
+<img src="cover.jpg" alt="">
+<section>
+<small>Vibezzz · Демонстрация</small>
+<h1>Проверка приглашения</h1>
+<p>Откройте тестовую ссылку A или B. Здесь нет настоящих приглашений.</p>
+</section>
+</main>
+<script>
+function showInvite() {
+  const key = location.hash.slice(1);
+  const label = key === 'demo_A-000000000000000' ? 'A' : key === 'demo_B-000000000000000' ? 'B' : '';
+  document.querySelector('h1').textContent = label ? 'Приглашение ' + label : 'Приглашение не определено';
+  document.querySelector('p').textContent = label ? 'Тестовый путь /i/' + key : 'Откройте тестовую ссылку A или B. Здесь нет настоящих приглашений.';
+}
+showInvite();
+addEventListener('hashchange', showInvite);
+</script>
+</html>
