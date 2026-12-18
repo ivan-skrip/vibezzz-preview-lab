@@ -30,7 +30,9 @@ h1{font-size:26px;line-height:1.2;margin:12px 0}p{margin:0;overflow-wrap:anywher
 </main>
 <script>
 function showInvite() {
-  const key = location.hash.slice(1);
+  const query = new URLSearchParams(location.search).getAll('demo');
+  const key = query.length === 0 ? location.hash.slice(1)
+    : query.length === 1 && !location.hash ? query[0] : '';
   const label = key === 'demo_A-000000000000000' ? 'A' : key === 'demo_B-000000000000000' ? 'B' : '';
   document.querySelector('h1').textContent = label ? 'Приглашение ' + label : 'Приглашение не определено';
   document.querySelector('p').textContent = label ? 'Тестовый путь /i/' + key : 'Откройте тестовую ссылку A или B. Здесь нет настоящих приглашений.';
